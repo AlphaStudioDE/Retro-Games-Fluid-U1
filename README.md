@@ -1,0 +1,64 @@
+# Retro Games for Fluid U1
+
+I wanted to see what else the Snapmaker U1 could do with its little screen and a USB controller. That turned into **Retro**, a small launcher for nine classic console families that you can carry on a flash drive.
+
+The idea is to give the printer one more thing it can do while it’s idle. Retro has its own menu and emulator cores. Fluid adds it as a single game from USB, the same way it can add a compatible game built by anyone else. You pick a console, choose a game with your controller, and return to Fluid when you’re done.
+
+**This is a LAB preview.** You need a [Fluid U1](https://github.com/jarczakpawel/fluid-u1) build with **portable USB game support**. A build that only has the original Doom launcher requires the portable Games update. The ZIP is a game package.
+
+[Download the USB package](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/tag/v0.1.0-lab)
+
+## Set up the flash drive
+
+1. Download **`Retro-Portable-U1-v0.1.0-lab.zip`** from the release. Extract it and copy the resulting **`Retro` folder** to the root of your flash drive.
+2. Put your own cartridge images in the matching folders in **`Retro/roms/`**. For example, put an NES game in `Retro/roms/nes/`. The download ships with empty ROM folders.
+3. Eject the drive from your computer and plug it into the U1. Connect a USB gamepad. Keep the printer idle and enable **Root Access** in the printer’s settings, as the Games launcher uses it for recovery.
+4. On the U1, open **Fluid Labs → Games → Add game**. Open the **Retro** folder, select **Use this folder**, then choose **Play from USB**.
+5. Open **Retro** from the Games list. Use the **D-pad** to move, **A** to select and **B** to go back. During gameplay, hold **Start + L + R** for about one second to return to Fluid.
+
+Your drive should look like this. The filenames for your own games can be different.
+
+```text
+USB drive/
+└── Retro/
+    ├── fluid-game.json
+    ├── bin/
+    ├── cores/
+    └── roms/
+        ├── nes/
+        │   └── My game.nes
+        ├── snes/
+        └── ...
+```
+
+Keep the drive plugged in until you have returned to Fluid. Cartridge saves are kept on the printer. For setup checks and controller tips, see the [USB guide](USB-SETUP.md).
+
+## Supported systems
+
+| System | ROM folder | Extensions |
+|---|---|---|
+| NES / Famicom | `nes` | `.nes` |
+| Super Nintendo | `snes` | `.sfc`, `.smc` |
+| Game Boy | `gb` | `.gb` |
+| Game Boy Color | `gbc` | `.gbc` |
+| Game Boy Advance | `gba` | `.gba` |
+| Sega Master System | `sms` | `.sms` |
+| Sega Game Gear | `gg` | `.gg` |
+| Mega Drive / Genesis | `md` | `.md`, `.gen` |
+| Nintendo 64 (LAB) | `n64` | `.z64`, `.v64`, `.n64` |
+
+## On the U1
+
+<img src="screenshots/retro-menu-u1.png" width="480" height="320" alt="The Retro console picker on the Snapmaker U1 display">
+
+<img src="screenshots/n64-savetest-u1.png" width="480" height="320" alt="The N64 SaveTest cartridge running on the Snapmaker U1 display">
+
+Both frames were captured from the U1’s display path. The second shows [Christopher Bonhage’s SaveTest-N64](https://github.com/meeq/SaveTest-N64). In a separate end-to-end test, I went from the portable Retro menu into an NES test cartridge and back to Fluid. That run used a test USB mount and a virtual gamepad on the physical U1. Retail game compatibility and physical USB controller testing are still open for this preview.
+
+If you try it, I’d like to hear what controller you used and which system you played. If something fails, opening an issue with your Fluid build and console makes it much easier to reproduce.
+
+— Damian Borkowski
+
+## Credits and source
+
+Thanks to Paweł Jarczak and the Fluid U1 project, and to the authors of Libretro and the emulator cores. This is a free, non-commercial preview. The release includes the cores’ notices and a separate corresponding-source archive. See [Third-party notices](THIRD-PARTY.md).
