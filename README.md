@@ -8,6 +8,14 @@ The idea is to give the printer one more thing it can do while it’s idle. Retr
 
 [Download the USB package](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/tag/v0.1.0-lab)
 
+## Using the portable Fluid Games launcher
+
+On a compatible development build, open **Fluid Labs → Games → Add game**, select **Retro**, then choose **Use this folder**. Play from USB with the drive connected or choose **Copy to printer** with at least 1 GiB free beyond the package size. Copying will stop if a local installation already exists.
+
+Keep cores/ and roms/ together. Add your own ROMs before copying to printer storage. Keep the original `fluid-game.json` and runtime files together. If the folder is missing from Games, check that your Fluid build includes the matching **v0.1.0-lab** profile. Editing the manifest or mixing files from different releases can prevent launch.
+
+**Tested on a Snapmaker U1** — The Retro menu reached the LCD. Its idle refresh rate does not measure emulator performance. Each console needs a separate gameplay check. We launched the adapter directly from internal test storage with sound muted and verified Fluid returned after a timed stop. USB selection from the touchscreen and normal controller exit remain to be checked on the integrated build.
+
 ## Set up the flash drive
 
 1. Download **`Retro-Portable-U1-v0.1.0-lab.zip`** from the release. Extract it and copy the resulting **`Retro` folder** to the root of your flash drive.

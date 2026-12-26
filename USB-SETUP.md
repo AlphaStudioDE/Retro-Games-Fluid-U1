@@ -1,5 +1,7 @@
 # Prepare Retro on a USB flash drive
 
+See [portable launcher compatibility and test coverage](README.md#using-the-portable-fluid-games-launcher) before copying files. Keep cores/ and roms/ together. Add your own ROMs before copying to printer storage.
+
 ## Check Fluid first
 
 You need a Snapmaker U1 running Fluid with **portable USB game support**. The first LAB package was tested using the portable runtime on a physical U1. Check with the Fluid release notes if your build only recognises the Doom data folder.
