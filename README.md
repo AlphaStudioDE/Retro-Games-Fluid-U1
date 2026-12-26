@@ -8,6 +8,8 @@ The idea is to give the printer one more thing it can do while it’s idle. Retr
 
 [Download the USB package](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/tag/v0.1.0-lab)
 
+**[USB package · v0.1.0-lab](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/download/v0.1.0-lab/Retro-Portable-U1-v0.1.0-lab.zip)** · [Verify the download and check compatibility](LAUNCH-CHECK.md)
+
 ## Using the portable Fluid Games launcher
 
 On a compatible development build, open **Fluid Labs → Games → Add game**, select **Retro**, then choose **Use this folder**. Play from USB with the drive connected or choose **Copy to printer** with at least 1 GiB free beyond the package size. Copying will stop if a local installation already exists.
