@@ -1,26 +1,28 @@
 # Retro Games for Fluid U1
 
-I wanted to see what else the Snapmaker U1 could do with its little screen and a USB controller. That turned into **Retro**, a small launcher for nine classic console families that you can carry on a flash drive.
+I wanted to see what else the Snapmaker U1 could do with its little screen and a USB controller. That turned into **Retro**, a small launcher for ten classic console families that you can carry on a flash drive.
 
 The idea is to give the printer one more thing it can do while it’s idle. Retro has its own menu and emulator cores. Fluid adds it as a single game from USB, the same way it can add a compatible game built by anyone else. You pick a console, choose a game with your controller, and return to Fluid when you’re done.
 
 **This is a LAB preview.** You need a [Fluid U1](https://github.com/jarczakpawel/fluid-u1) build with **portable USB game support**. A build that only has the original Doom launcher requires the portable Games update. The ZIP is a game package.
 
-[Download the USB package](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/tag/v0.1.0-lab)
+> **Atari Jaguar preview** requires the updated Retro v0.1.1-lab Games profile in Fluid. Check your firmware before upgrading. If it only supports the old profile, keep [v0.1.0-lab](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/tag/v0.1.0-lab). Back up your ROMs and saves before replacing any files.
 
-**[USB package · v0.1.0-lab](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/download/v0.1.0-lab/Retro-Portable-U1-v0.1.0-lab.zip)** · [Verify the download and check compatibility](LAUNCH-CHECK.md)
+[Download the USB package](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/tag/v0.1.1-lab)
+
+**[USB package · v0.1.1-lab](https://github.com/AlphaStudioDE/Retro-Games-Fluid-U1/releases/download/v0.1.1-lab/Retro-Portable-U1-v0.1.1-lab.zip)** · [Verify the download and check compatibility](LAUNCH-CHECK.md)
 
 ## Using the portable Fluid Games launcher
 
 On a compatible development build, open **Fluid Labs → Games → Add game**, select **Retro**, then choose **Use this folder**. Play from USB with the drive connected or choose **Copy to printer** with at least 1 GiB free beyond the package size. Copying will stop if a local installation already exists.
 
-Keep cores/ and roms/ together. Add your own ROMs before copying to printer storage. Keep the original `fluid-game.json` and runtime files together. If the folder is missing from Games, check that your Fluid build includes the matching **v0.1.0-lab** profile. Editing the manifest or mixing files from different releases can prevent launch.
+Keep cores/ and roms/ together. Add your own ROMs before copying to printer storage. Keep the original `fluid-game.json` and runtime files together. If the folder is missing from Games, check that your Fluid build includes the matching **v0.1.1-lab** profile. Editing the manifest or mixing files from different releases can prevent launch.
 
 **Tested on a Snapmaker U1** — The Retro menu reached the LCD. Its idle refresh rate does not measure emulator performance. Each console needs a separate gameplay check. We launched the adapter directly from internal test storage with sound muted and verified Fluid returned after a timed stop. USB selection from the touchscreen and normal controller exit remain to be checked on the integrated build.
 
 ## Set up the flash drive
 
-1. Download **`Retro-Portable-U1-v0.1.0-lab.zip`** from the release. Extract it and copy the resulting **`Retro` folder** to the root of your flash drive.
+1. Download **`Retro-Portable-U1-v0.1.1-lab.zip`** from the release. Extract it and copy the resulting **`Retro` folder** to the root of your flash drive.
 2. Put your own cartridge images in the matching folders in **`Retro/roms/`**. For example, put an NES game in `Retro/roms/nes/`. The download ships with empty ROM folders.
 3. Eject the drive from your computer and plug it into the U1. Connect a USB gamepad. Keep the printer idle and enable **Root Access** in the printer’s settings, as the Games launcher uses it for recovery.
 4. On the U1, open **Fluid Labs → Games → Add game**. Open the **Retro** folder, select **Use this folder**, then choose **Play from USB**.
@@ -38,6 +40,7 @@ USB drive/
         ├── nes/
         │   └── My game.nes
         ├── snes/
+        ├── jaguar/
         └── ...
 ```
 
@@ -56,6 +59,9 @@ Keep the drive plugged in until you have returned to Fluid. Cartridge saves are 
 | Sega Game Gear | `gg` | `.gg` |
 | Mega Drive / Genesis | `md` | `.md`, `.gen` |
 | Nintendo 64 (LAB) | `n64` | `.z64`, `.v64`, `.n64` |
+| Atari Jaguar (LAB) | `jaguar` | `.j64`, `.jag`, `.rom` |
+
+Place your uncompressed cartridge dumps in `Retro/roms/jaguar/`. Jaguar CD and keypad overlays are outside this preview. Two ARM64 tests under QEMU returned 120/120 and 300/300 frames with audio samples. Physical U1 performance and controller mapping remain unverified.
 
 ## On the U1
 

@@ -8,7 +8,7 @@ You need a Snapmaker U1 running Fluid with **portable USB game support**. The fi
 
 ## Copy the files
 
-- Extract `Retro-Portable-U1-v0.1.0-lab.zip` on your computer. On Windows, right-click it and choose **Extract All**.
+- Extract `Retro-Portable-U1-v0.1.1-lab.zip` on your computer. On Windows, right-click it and choose **Extract All**.
 - Open the extracted result and copy the **Retro** folder to the flash drive. On Windows, if the drive is `E:`, the manifest should be at `E:\Retro\fluid-game.json`.
 - Add cartridge images you have permission to use to the appropriate subfolders. For a first check, put an uncompressed `.nes` file in `Retro/roms/nes/`. Keep its `.nes` extension.
 - Eject the drive, connect it to the U1 and connect a controller. Leave the U1 idle and enable **Root Access** in printer settings before launching.
@@ -29,3 +29,5 @@ You need a Snapmaker U1 running Fluid with **portable USB game support**. The fi
 | A console has an empty list | Check the file extension and the matching [ROM folder](README.md#supported-systems). |
 | The launch ends immediately | Check that the U1 is idle, Root Access is enabled and all files from the ZIP are still present. |
 | A gamepad doesn’t respond | Connect it before opening Retro and try again. Report its model and USB connection if the problem persists. |
+
+**Jaguar requires the v0.1.1-lab Retro profile.** Use uncompressed .j64, .jag or .rom files in `Retro/roms/jaguar/`. Keep v0.1.0-lab on older firmware.
